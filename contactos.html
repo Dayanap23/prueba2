@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contacto Bershka</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background-image:url("fondo.jpeg.png");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    color:white;
+}
+
+.navbar{
+    background:#222;
+}
+
+.navbar-brand{
+    color:white !important;
+    font-weight:bold;
+    font-size:28px;
+}
+
+.nav-link{
+    color:white !important;
+    font-weight:bold;
+    margin-left:15px;
+}
+
+.nav-link:hover{
+    color:#FFD700 !important;
+}
+
+section{
+    width:85%;
+    margin:30px auto;
+    background:rgba(0,0,0,.6);
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+}
+
+button{
+    background:#8B4513;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#5C3317;
+}
+
+.galeria{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.galeria img{
+    width:300px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,.5);
+}
+
+#mensaje{
+    color:#FFD700;
+    font-size:20px;
+    margin-top:15px;
+}
+
+@media(max-width:768px){
+
+section{
+    width:95%;
+}
+
+.galeria img{
+    width:100%;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Barra de navegación -->
+<nav class="navbar navbar-expand-lg">
+
+<div class="container">
+
+<a class="navbar-brand" href="#">BERSHKA</a>
+
+<button class="navbar-toggler bg-light"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#menu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse justify-content-center" id="menu">
+
+<ul class="navbar-nav">
+
+<li class="nav-item">
+<a class="nav-link" href="index.html">Inicio</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="Historia.html">Historia</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="recomendaciones.html">Recomendaciones</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="contactos.html">Contacto</a>
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+
+<section>
+
+<h1>CONTACTO BERSHKA</h1>
+
+<p><strong>Nombre:</strong> Bershka</p>
+
+<p><strong>Teléfono:</strong> +502 2474-8712</p>
+
+<p><strong>Correo:</strong> contact@bershka.com</p>
+
+<hr>
+
+<p><strong>Facebook:</strong> @Bershka</p>
+
+<p><strong>Instagram:</strong> @bershka</p>
+
+</section>
+
+<section>
+
+<h2>Envíanos un mensaje</h2>
+
+<form id="formulario">
+
+<input
+type="text"
+name="name"
+placeholder="Nombre"
+required>
+
+<input
+type="email"
+name="email"
+placeholder="Correo electrónico"
+required>
+
+<textarea
+name="message"
+rows="5"
+placeholder="Escribe tu mensaje"
+required></textarea>
+
+<button type="submit">
+Enviar mensaje
+</button>
+
+</form>
+
+<h3 id="mensaje"></h3>
+
+</section>
+
+<section>
+
+<h2>Nuestras colecciones</h2>
+
+<div class="galeria">
+
+<img src="New - Women.jpeg" alt="Colección 1">
+
+<img src="descarga (1).jpeg" alt="Colección 2">
+
+</div>
+
+</section>
+
+<script>
+
+document
+.getElementById("formulario")
+.addEventListener("submit", async function(event){
+
+event.preventDefault();
+
+let formulario=document.getElementById("formulario");
+
+let datos=new FormData(formulario);
+
+try{
+
+await fetch(
+
+"https://formspree.io/f/mgorakqr",
+
+{
+
+method:"POST",
+
+body:datos,
+
+headers:{
+'Accept':'application/json'
+}
+
+}
+
+);
+
+document.getElementById("mensaje").innerHTML=
+"✅ Mensaje enviado correctamente.";
+
+formulario.reset();
+
+}
+catch{
+
+document.getElementById("mensaje").innerHTML=
+"❌ Error al enviar el mensaje.";
+
+}
+
+});
+
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
